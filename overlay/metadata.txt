@@ -1,5 +1,0 @@
-name: Osekai Hunt
-author: pqnvzx
-version: 1.4.0
-resolution: 688x600
-authorlinks: https://inex.osekai.net/
