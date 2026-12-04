@@ -7,7 +7,7 @@
 [![osu! Profile](https://img.shields.io/badge/osu!-11388425-FF66AA?style=flat-square&logo=osu&logoColor=white)](https://osu.ppy.sh/users/11388425)
 [![Discord](https://img.shields.io/badge/Discord-k2xadderall-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/users/k2xadderall)
 [![Telegram](https://img.shields.io/badge/Telegram-@pqnvzxosu-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pqnvzxosu)
-[⬇ Download latest version](https://github.com/pqnvzx/osekai-medal-hunt/releases/latest)
+[![Download](https://img.shields.io/badge/Download-latest%20release-FF66AA?style=flat-square&logo=github&logoColor=white)](https://github.com/pqnvzx/osekai-medal-hunt/releases/latest)
 
 Track your next unearned medal, read its solution and keep your progress on stream.
 
