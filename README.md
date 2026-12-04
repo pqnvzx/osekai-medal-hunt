@@ -106,7 +106,7 @@ The overlay opens a single **commands-only** WebSocket for settings. It never su
 
 ## AI usage
 
-AI tools were used for programming explanations due to unexperience, debugging, test creation and documentation. I have directed the product requirements and visual design, supplied feedback and tested the overlay in use. Parts of the code structure were generated with AI assistance; I have written most of the code myself solely based on my knowledge and efforts, with little of AI usage. It's my first complicated project with js, so it must not be perfect, but i try my best. Thanks to osekai lead developer [Tanza](https://github.com/tanza3d) for assistance. 
+AI tools were used for programming explanations due to unexperience, debugging, test creation and documentation. I have directed the product requirements and visual design, supplied feedback and tested the overlay in use. Parts of the code structure were generated with AI assistance; I have written most of the code myself solely based on my knowledge and efforts, with little of AI usage. It's my first complicated project with js, so it must not be perfect, but i try my best. Thanks to osekai lead [Tanza](https://github.com/tanza3d) for assistance. 
 
 ## Credits and license
 
