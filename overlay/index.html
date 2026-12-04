@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Osekai Hunt
+    </title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <span class="brand">
+          ✧
+          <b>osekai</b>
+          <span>medal hunt</span>
+        </span>
+        <span id="user">connecting</span>
+        <span id="total">medals: —/—</span>
+      </header>
+      <section id="hero" class="hero">
+        <div class="art">
+          <div class="halo">
+          </div>
+          <img id="image" alt="" hidden>
+          <span id="symbol">✧</span>
+        </div>
+        <div class="detail">
+          <span class="eyebrow" id="label">CURRENT TARGET</span>
+          <div class="title-row">
+            <h1 id="name">Osekai Hunt</h1>
+            <span id="position" hidden></span>
+          </div>
+          <p id="description">Sign in to Osekai through osu! to start hunting.</p>
+          <div class="tags">
+            <span id="stable" hidden>Stable</span>
+            <span id="lazer" hidden>Lazer</span>
+            <span id="mods" hidden></span>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="category">
+          <div>
+            <strong id="category">Hush-Hush</strong>
+            <span id="subcategory">All subcategories</span>
+          </div>
+          <span id="count">— / —</span>
+        </div>
+        <div class="track">
+          <div id="progress"></div>
+        </div>
+        <div class="bottom">
+          <span id="remaining">Waiting for sign-in</span>
+          <span id="categorySummary"></span>
+        </div>
+      </footer>
+      <p id="error" role="status"></p>
+      <span id="sync" hidden></span>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
