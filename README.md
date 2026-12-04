@@ -1,128 +1,115 @@
 <div align="center">
 
 # ✦ Osekai Hunt
-### Medal hunting overlay for tosu
-**by pqnvzx** · Osekai-inspired design · Live progress · Three layouts
+### A small medal counter for tosu
+**by pqnvzx** · Direct Osekai API · Three compact layouts
 
 [![osu! Profile](https://img.shields.io/badge/osu!-11388425-FF66AA?style=flat-square&logo=osu&logoColor=white)](https://osu.ppy.sh/users/11388425)
 [![Discord](https://img.shields.io/badge/Discord-k2xadderall-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/users/k2xadderall)
 [![Telegram](https://img.shields.io/badge/Telegram-@pqnvzxosu-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pqnvzxosu)
 [![Download](https://img.shields.io/badge/Download-latest%20release-FF66AA?style=flat-square&logo=github&logoColor=white)](https://github.com/pqnvzx/osekai-medal-hunt/releases/latest)
 
-Track your next unearned medal, read its solution and keep your progress on stream.
-
-![Horizontal preview](docs/wide.png)
+![Horizontal](docs/horizontal.png)
 
 </div>
 
-## Features
+## Version 2.0.3
 
-- Total medals earned and progress within your selected category.
-- Filters for All Mode, osu!, Taiko, Catch and Mania.
-- Forward and backward navigation skips earned medals, verified against the signed-in account’s public osu! profile.
-- Medal position (`#17 / 70`) follows the selected Osekai list, including earned medals.
-- Remembers your current target separately for each category and game mode.
-- Osekai solutions, Stable / Lazer tags and mod requirements.
-- Classic, Compact and Horizontal layouts with smooth transitions.
-- Transparent background, automatic scaling and global skip shortcut.
+The overlay is plain HTML, CSS and JavaScript. **No Node.js, .cmd or .bat, Tampermonkey, API keys or Osekai login are required.** It reads the public profile identified by your osu! user ID directly from Osekai.
 
-## Quick installation
+## Install
 
-**Requires:** Windows, tosu, Node.js 22+, a browser with Tampermonkey, and an Osekai account signed in through osu!.
-
-1. Download and extract this project **outside** the tosu `static` directory.
-2. Run **`start.cmd`**. It starts both the bridge and global hotkeys. Keep this one window open and copy its **pairing key**.
-3. Create `tosu/static/osekai-hunt/` and copy the **contents** of this project's `overlay/` folder into it. Refresh or restart tosu.
-4. In Tampermonkey, create a new script, replace its template with `bridge/osekai-hunt.user.js`, save and enable it.
-5. Open [Osekai Medals](https://inex.osekai.net/medals/) and sign in through osu!. Click the **Hunt** button at the bottom right and paste your pairing key. Allow the extension's localhost request if prompted.
-6. In tosu → Osekai Hunt → **Settings**, enter the same **Pairing key**, choose your category, game mode and layout, then save.
-7. Add an OBS **Browser Source** with this URL:
+1. Extract the release archive.
+2. Copy the entire **Osekai Hunt by pqnvzx** folder into your tosu `static/` directory. `index.html` and `metadata.txt` should be directly inside that folder.
+3. Refresh the tosu dashboard and open **Osekai Hunt v2.0.3 → Settings**.
+4. Set **osu! user ID** to the number in your profile URL. For `osu.ppy.sh/users/12345`, enter `12345`.
+5. Choose **Medal category**, **Subcategory / game mode**, **Layout**, and **Solution text**, then save.
+6. Add the following OBS Browser Source:
 
 ```text
-http://127.0.0.1:24050/osekai-hunt/
+http://127.0.0.1:24050/Osekai%20Hunt%20by%20pqnvzx/
 ```
 
-Keep `start.cmd` and the Osekai browser tab open while using the overlay. No npm installation is needed.
+Only tosu needs to run. No browser tab on Osekai is required. Anyone's public profile can be tracked; the ID is not a sign-in or ownership verification.
 
-## Layouts & OBS dimensions
+## Layouts
 
-Set the Browser Source **Width / Height** to the values below. Keep its default transparent background and remove any OBS crop filters or Alt-drag cropping. Scale the source normally to position it on your scene.
+| Layout | OBS width | OBS height | Card width |
+| --- | ---: | ---: | ---: |
+| Classic | 364 | 500 | 340 |
+| Compact | 324 | 500 | 300 |
+| Horizontal | 444 | 360 | 420 |
 
-| Layout | Width | Height | Description |
-| --- | ---: | ---: | --- |
-| Classic | 688 | 600 | Large medal and readable solution |
-| Compact | 568 | 500 | Smaller card for tight scenes |
-| Horizontal | 688 | 280 | Low-profile pp counter, full solution, slim progress footer |
-
-These are source canvas sizes, including **24 px safe margins**. The card height follows its content; unused canvas stays transparent. Very long solutions may need a taller source to avoid reducing text size. The widget scales down automatically instead of clipping the card.
-
-### Compact
-![Compact preview](docs/compact.png)
+Canvas includes 12 px safe margins. Unused height stays transparent. Full solutions can make the card taller; increase source height for readability rather than cropping it. Cards automatically scale down if the source is too small.
 
 ### Horizontal
-![Horizontal preview](docs/wide.png)
+![Horizontal](docs/horizontal.png)
+
+### Compact
+![Compact](docs/compact.png)
 
 ### Classic
-![Classic preview](docs/classic.png)
+![Classic](docs/classic.png)
 
-*Previews use demonstration account progress, not the author's live statistics.*
+Screenshots were captured from the running tosu integration using pqnvzx's public profile. Counts may change as the profile updates.
 
-## Daily use & skipping medals
+## Previous / next medals
 
-1. Start tosu and `start.cmd`, then open your signed-in Osekai tab.
-2. Select **Medal category**, **Subcategory / game mode**, **Layout** and **Animations** in tosu settings.
-3. Use **Ctrl + Alt + N** for the next unearned medal and **Ctrl + Alt + P** for the previous one, even while osu! has focus. Both shortcuts start automatically with `start.cmd`.
+- Hover over the card to reveal the maps button and **← / →**. In a regular browser, **Maps ↗** opens the current medal’s Osekai page at the Beatmaps section, where suggested maps and notes are available. In OBS, right-click the source and choose **Interact**, then click **Copy maps** and paste the link into your browser. OBS blocks popup windows; if automatic copying fails, a selected URL appears for **Ctrl+C**.
+- **Ctrl+Alt+N** selects the next medal; **Ctrl+Alt+P** selects the previous medal while the widget page or OBS Interact window has keyboard focus.
+- These are **not global Windows shortcuts** and do not work while osu! has focus. Version 2 does not install a background key listener.
+- Disable **Controls on hover** to hide Maps and the arrows; focused keyboard shortcuts remain available.
+- **Selected medal ID** is updated by navigation and saved in tosu. Set it to `0` to return to the first unearned medal.
 
-Close the `start.cmd` window to stop the bridge and hotkeys. Do not start the old `hotkey.cmd` separately. Before updating, close both old windows if they are running.
+Both directions wrap through unearned medals only. Skipping never marks a medal as earned. Newly earned medals are removed after the next successful API refresh. If a category is complete, the overlay displays a completion message.
 
-When launching the bridge manually with `node bridge/server.mjs`, add `--hotkeys` to enable global shortcuts on Windows. Otherwise, keyboard navigation only works while the widget page has focus. There are no on-card buttons or links.
+![Interact controls](docs/interact.png)
 
-Skipping does **not** mark a medal as earned. The queue wraps in both directions around remaining medals, skipping earned medals. Previous means the preceding unearned medal in Osekai order, not undoing an achievement. When your target is earned, the overlay picks the first remaining medal after the next sync. A single remaining medal stays selected.
+## Counters and filters
 
-**All subcategories** means the entire category. **All Mode** means only universal medals, matching Osekai. The progress bar refers to your selected filter; **Category total** shows progress across the full category when a specific mode is selected.
+- `medals: earned/total` refers to the whole catalogue.
+- `#17 / 70` is the current medal's position in the selected Osekai list, **including earned medals**. It is not the database medal ID and not a remaining count.
+- The footer shows earned and remaining counts for the selected category and subcategory. With a mode filter, a separate category total is shown.
+- **All subcategories** includes the entire category. **All Mode** includes universal medals only; osu!, Taiko, Catch and Mania select their individual groups.
+- Ordering follows the default Osekai sidebar: category, game mode, Ordering, then Medal_ID. Custom search filters on the site are not copied.
 
-### Medal number and remaining count
+## Solution text
 
-`#17 / 70` means the target is the 17th medal in the selected category/subcategory, counting earned medals too. Ordering follows Osekai's default sidebar (game mode, Ordering, then medal ID); custom website filters are not copied. This is a list position, **not** the database achievement ID or the number of unearned medals. The `remaining` counter shows how many medals are still unearned. Changing the category or mode changes the list and its numbering. Hover over the number to see the underlying medal ID.
+**Short** shows the entire solution in a compact continuous paragraph. **Full** preserves paragraph breaks. Restrictions such as `NF is not allowed`, requirements and solution notes are kept in both modes. **Hidden** removes the solution text. Stable/Lazer support and mod tags come from Osekai. Long requirements can increase card height; increase the OBS source height to keep the text readable.
 
-### Earned medals and synchronization
+## Data, refresh and privacy
 
-Sign-in is still required on Osekai. The local bridge verifies earned medals against the **same user's public osu! profile**, rather than relying on Osekai's account cache (which can be six hours old). This fixes recently earned medals such as Eclipse appearing as targets. Both next and previous navigation exclude the verified earned IDs.
+One request per minute goes to `https://inex.osekai.net/api/profiles/{userId}/osu`. The response contains both `Medals` and `User.user_achievements`; achievement IDs match Osekai medal IDs. This uses the public profile API, not the old signed-in-page cache.
 
-Sync runs approximately once per minute. Public osu! profile updates can still take time to appear. If the public profile cannot be verified, the new sync is rejected instead of treating its medals as unearned. The last successful state expires after three minutes without updates. No osu! password or additional API key is needed.
+Osekai and osu! updates can be delayed. No instant unlock detection is promised. Network failures are shown explicitly. The last successful state is retained for up to 15 minutes; afterward the counts are hidden until a successful refresh. Invalid responses and wrong-account responses are rejected.
+
+Medal images load directly from Osekai at `https://inex.osekai.net/assets/medals/web/{Link}`, using the filename returned by the profile API. Only the current medal image is requested; the browser handles caching. No medal image collection is bundled. If an image cannot load, a placeholder stays visible. Fonts are system fonts. The overlay never opens a server port or reads browser cookies.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| Hunt button is missing | Enable the userscript and Tampermonkey's script execution permission, then refresh Osekai. |
-| Sign-in / pairing message | Sign in on Osekai, run start.cmd and check that both pairing keys match. |
-| Progress stops updating | Keep the Osekai tab awake; refresh it and wait for synchronization. |
-| Settings show ENOENT | Install overlay files directly in static/osekai-hunt. For nested installations, run start.cmd or repair-settings.cmd to recreate the missing settings directory without overwriting existing values. |
-| Corners or shadow are cropped | Use the canvas sizes above, refresh the OBS source and remove existing crop settings. |
-| Shortcut does nothing | Run start.cmd, wait for the hotkeys message, verify synchronization and check that another app does not consume Ctrl+Alt+N / Ctrl+Alt+P. |
-| Changes are not visible | Refresh tosu with Ctrl+F5 and refresh the OBS Browser Source. |
+| Waiting for profile | Set the numeric user ID in tosu Settings and save. |
+| A newly earned medal appears | Allow time for Osekai/ osu! to refresh. Check the displayed account and API error message. |
+| CORS or network error | The overlay requires public Osekai API CORS support and an internet connection. No public proxy is used. |
+| No keyboard response | Focus the browser page or OBS Interact window. Global shortcuts are not supported. |
+| Settings ENOENT | Put the folder directly under tosu/static, not inside another overlay folder. |
+| Cropped edges | Use the canvas sizes above and remove OBS crop filters. |
+| No picture for a new medal | Check the connection to Osekai; unavailable artwork shows a placeholder. |
+| For further assistance | Contact me using provided links. |
 
-## Updating
+## Development and review
 
-Replace the overlay files, the complete `bridge/` folder (including `osu-profile.mjs`), `start.cmd` and `hotkey.ps1`. For the longer profile-verification timeout, update the Tampermonkey script from `bridge/osekai-hunt.user.js` as well; its saved pairing key is retained. Preserve your `data/` directory and pairing key. Restart `start.cmd` after bridge changes, refresh Osekai and reload the OBS source. Your installed tosu URL may differ if you previously used a nested folder; use the URL shown in the dashboard.
+Run `npm test` from this repository root with Node.js 22+ for development tests only. End users do not need Node.js. The folder submitted to tosu is only `counters/Osekai Hunt by pqnvzx/`; tests and repository screenshots stay outside it.
 
-## Privacy & development
+The overlay opens a single **commands-only** WebSocket for settings. It never subscribes to `/websocket/v2`, `/ws` or any high-frequency game state stream. There is therefore no game payload to filter. Target changes use tosu's existing settings HTTP endpoint and are broadcast to other open instances.
 
-The browser bridge sends only your account ID/name, medal IDs and the public catalogue to `127.0.0.1:24051`. The local server then requests that account’s public profile from osu.ppy.sh to verify the earned medal IDs. Cookies, passwords and OAuth tokens are not sent. The local bridge requires a random pairing key. **Do not commit `data/` or your tosu settings files.**
+## AI usage
 
-```sh
-npm test
-```
+AI tools were used for programming explanations due to unexperience, debugging, test creation and documentation. I have directed the product requirements and visual design, supplied feedback and tested the overlay in use. Parts of the code structure were generated with AI assistance; I have written most of the code myself solely based on my knowledge and efforts, with little of AI usage. It's my first complicated project with js, so it must not be perfect, but i try my best. Thanks to osekai lead developer [Tanza](https://github.com/tanza3d) for assistance. 
 
-Model and userscript tests cover ordering, filters, skip behavior and signed-in page parsing. Browser checks cover rendering and keyboard skipping. This is a local integration, not server-side identity verification; Osekai or osu! API/HTML changes may require updates.
+## Credits and license
 
-## Credits
+Created by **pqnvzx** ([osu!](https://osu.ppy.sh/users/11388425) · [Telegram](https://t.me/pqnvzxosu) · Discord: `k2xadderall`).
 
-- Created and maintained by **pqnvzx** ([osu!](https://osu.ppy.sh/users/11388425) · [Telegram](https://t.me/pqnvzxosu) · Discord: `k2xadderall`).
-- Built for [tosu](https://github.com/tosuapp/tosu), using data and visual inspiration from [Osekai Inex](https://github.com/osekai/inex).
-- Medal artwork belongs to its respective owners. This is an unofficial community project, not an official Osekai or tosu product.
-
-## License
-
-This project's source code is licensed under the [MIT License](LICENSE). Third-party assets, medal artwork, and external data remain the property of their respective owners.
+Built for [tosu](https://github.com/tosuapp/tosu), using data and visual inspiration from [Osekai Inex](https://github.com/osekai/inex). Source code: [MIT](LICENSE). Medal artwork is loaded from Osekai's osu! medal asset collection and remains the property of its respective owners. This is an unofficial community project.
