@@ -51,7 +51,7 @@ Canvas includes 12 px safe margins. Unused height stays transparent. Full soluti
 ### Classic
 ![Classic](docs/classic.png)
 
-Screenshots were captured from the running tosu integration using pqnvzx's public profile. Counts may change as the profile updates.
+Screenshots were captured from the running tosu integration using my public profile. Counts may change as the profile updates.
 
 ## Previous / next medals
 
