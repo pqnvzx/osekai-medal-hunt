@@ -9,7 +9,7 @@
 [![Telegram](https://img.shields.io/badge/Telegram-@pqnvzxosu-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pqnvzxosu)
 [![Download](https://img.shields.io/badge/Download-latest%20release-FF66AA?style=flat-square&logo=github&logoColor=white)](https://github.com/pqnvzx/osekai-medal-hunt/releases/latest)
 
-![Horizontal](docs/horizontal.png)
+![Horizontal](docs/horizontal-preview.png)
 
 </div>
 
@@ -43,13 +43,13 @@ Only tosu needs to run. No browser tab on Osekai is required. Anyone's public pr
 Canvas includes 12 px safe margins. Unused height stays transparent. Full solutions can make the card taller; increase source height for readability rather than cropping it. Cards automatically scale down if the source is too small.
 
 ### Horizontal
-![Horizontal](docs/horizontal.png)
+![Horizontal](docs/horizontal-preview.png)
 
 ### Compact
-![Compact](docs/compact.png)
+![Compact](docs/compact-preview.png)
 
 ### Classic
-![Classic](docs/classic.png)
+![Classic](docs/classic-preview.png)
 
 Screenshots were captured from the running tosu integration using my public profile. Counts may change as the profile updates.
 
@@ -63,7 +63,7 @@ Screenshots were captured from the running tosu integration using my public prof
 
 Both directions wrap through unearned medals only. Skipping never marks a medal as earned. Newly earned medals are removed after the next successful API refresh. If a category is complete, the overlay displays a completion message.
 
-![Interact controls](docs/interact.png)
+![Interact controls](docs/interact-preview.png)
 
 ## Counters and filters
 
@@ -113,3 +113,4 @@ AI tools were used for programming explanations due to unexperience, debugging, 
 Created by **pqnvzx** ([osu!](https://osu.ppy.sh/users/11388425) · [Telegram](https://t.me/pqnvzxosu) · Discord: `k2xadderall`).
 
 Built for [tosu](https://github.com/tosuapp/tosu), using data and visual inspiration from [Osekai Inex](https://github.com/osekai/inex). Source code: [MIT](LICENSE). Medal artwork is loaded from Osekai's osu! medal asset collection and remains the property of its respective owners. This is an unofficial community project.
+
