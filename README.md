@@ -30,8 +30,6 @@ The overlay is plain HTML, CSS and JavaScript. **No Node.js, .cmd or .bat, Tampe
 http://127.0.0.1:24050/Osekai%20Hunt%20by%20pqnvzx/
 ```
 
-Only tosu needs to run. No browser tab on Osekai is required. Anyone's public profile can be tracked; the ID is not a sign-in or ownership verification.
-
 ## Layouts
 
 | Layout | OBS width | OBS height | Card width |
@@ -55,7 +53,7 @@ Screenshots were captured from the running tosu integration using my public prof
 
 ## Previous / next medals
 
-- Hover over the card to reveal the maps button and **← / →**. In a regular browser, **Maps ↗** opens the current medal’s Osekai page at the Beatmaps section, where suggested maps and notes are available. In OBS, right-click the source and choose **Interact**, then click **Copy maps** and paste the link into your browser. OBS blocks popup windows; if automatic copying fails, a selected URL appears for **Ctrl+C**.
+- Hover over the card to reveal the maps button and **← / →**. In a regular browser, **Maps ↗** opens the current medal’s Osekai page at the Beatmaps section, where suggested maps and notes are available. In OBS, right-click the source and choose **Interact**, then click **Copy maps** and paste the link into your browser. OBS blocks popup windows. if automatic copying fails, a selected URL appears for **Ctrl+C**.
 - **Ctrl+Alt+N** selects the next medal; **Ctrl+Alt+P** selects the previous medal while the widget page or OBS Interact window has keyboard focus.
 - These are **not global Windows shortcuts** and do not work while osu! has focus. Version 2 does not install a background key listener.
 - Disable **Controls on hover** to hide Maps and the arrows; focused keyboard shortcuts remain available.
@@ -70,7 +68,7 @@ Both directions wrap through unearned medals only. Skipping never marks a medal 
 - `medals: earned/total` refers to the whole catalogue.
 - `#17 / 70` is the current medal's position in the selected Osekai list, **including earned medals**. It is not the database medal ID and not a remaining count.
 - The footer shows earned and remaining counts for the selected category and subcategory. With a mode filter, a separate category total is shown.
-- **All subcategories** includes the entire category. **All Mode** includes universal medals only; osu!, Taiko, Catch and Mania select their individual groups.
+- **All subcategories** includes the entire category. **All Mode** includes universal medals only: osu!, Taiko, Catch and Mania select their individual groups.
 - Ordering follows the default Osekai sidebar: category, game mode, Ordering, then Medal_ID. Custom search filters on the site are not copied.
 
 ## Solution text
@@ -79,11 +77,11 @@ Both directions wrap through unearned medals only. Skipping never marks a medal 
 
 ## Data, refresh and privacy
 
-One request per minute goes to `https://inex.osekai.net/api/profiles/{userId}/osu`. The response contains both `Medals` and `User.user_achievements`; achievement IDs match Osekai medal IDs. This uses the public profile API, not the old signed-in-page cache.
+One request per minute goes to `https://inex.osekai.net/api/profiles/{userId}/osu`. The response contains `User.user_achievements`. `Medals` are stored locally in `Assets` folder. This uses the public profile API, not the old signed-in-page cache.
 
-Osekai and osu! updates can be delayed. No instant unlock detection is promised. Network failures are shown explicitly. The last successful state is retained for up to 15 minutes; afterward the counts are hidden until a successful refresh. Invalid responses and wrong-account responses are rejected.
+Osekai and osu! updates can be delayed. No instant unlock detection is promised. Network failures are shown explicitly. The last successful state is retained for up to 15 minutes, afterward the counts are hidden until a successful refresh. Invalid responses and wrong-account responses are rejected.
 
-Medal images load directly from Osekai at `https://inex.osekai.net/assets/medals/web/{Link}`, using the filename returned by the profile API. Only the current medal image is requested; the browser handles caching. No medal image collection is bundled. If an image cannot load, a placeholder stays visible. Fonts are system fonts. The overlay never opens a server port or reads browser cookies.
+Only the current medal image is requested. No medal image collection is bundled. If an image cannot load, a placeholder stays visible. Fonts are system fonts. The overlay never opens a server port or reads browser cookies.
 
 ## Troubleshooting
 
