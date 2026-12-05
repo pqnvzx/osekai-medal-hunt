@@ -13,7 +13,7 @@
 
 </div>
 
-## Version 2.0.3
+## Version 2.0.4
 
 The overlay is plain HTML, CSS and JavaScript. **No Node.js, .cmd or .bat, Tampermonkey, API keys or Osekai login are required.** It reads the public profile identified by your osu! user ID directly from Osekai.
 
@@ -21,7 +21,7 @@ The overlay is plain HTML, CSS and JavaScript. **No Node.js, .cmd or .bat, Tampe
 
 1. Extract the release archive.
 2. Copy the entire **Osekai Hunt by pqnvzx** folder into your tosu `static/` directory. `index.html` and `metadata.txt` should be directly inside that folder.
-3. Refresh the tosu dashboard and open **Osekai Hunt v2.0.3 → Settings**.
+3. Refresh the tosu dashboard and open **Osekai Hunt v2.0.4 → Settings**.
 4. Set **osu! user ID** to the number in your profile URL. For `osu.ppy.sh/users/12345`, enter `12345`.
 5. Choose **Medal category**, **Subcategory / game mode**, **Layout**, and **Solution text**, then save.
 6. Add the following OBS Browser Source:
