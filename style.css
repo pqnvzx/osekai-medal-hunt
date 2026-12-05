@@ -1,4 +1,3 @@
-/* Shared card styles. System fonts keep the overlay self-contained. */
 :root {
   color-scheme: dark;
   --accent: #eda4cf;
@@ -22,6 +21,9 @@ body {
 }
 .card {
   width: var(--card-width);
+  max-height: 476px;
+  display: flex;
+  flex-direction: column;
   transform-origin: top left;
   overflow: hidden;
   border: 1px solid #ffc9ea18;
@@ -63,6 +65,10 @@ header {
   color: #fff4fb;
 }
 .hero {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b7a5b4 transparent;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -210,7 +216,6 @@ footer {
   display: none;
 }
 
-/* Compact is the narrowest card; Classic gives the medal more room. */
 body[data-layout='compact'] {
   --card-width: 300px;
   --medal-size: 44px;
@@ -251,7 +256,6 @@ body.still * {
   transition: none !important;
 }
 
-/* Overlay controls appear only during interaction and take no layout space. */
 .card {
   position: relative;
 }
@@ -316,4 +320,11 @@ body.still * {
   background: #312331;
   border: 1px solid #e8acd94d;
   padding: 4px;
+}
+
+header,
+footer,
+#error,
+#maps-feedback {
+  flex-shrink: 0;
 }

@@ -13,7 +13,7 @@
 
 </div>
 
-## Version 2.0.4
+## Version 2.0.5
 
 The overlay is plain HTML, CSS and JavaScript. **No Node.js, .cmd or .bat, Tampermonkey, API keys or Osekai login are required.** It reads the public profile identified by your osu! user ID directly from Osekai.
 
@@ -21,8 +21,8 @@ The overlay is plain HTML, CSS and JavaScript. **No Node.js, .cmd or .bat, Tampe
 
 1. Extract the release archive.
 2. Copy the entire **Osekai Hunt by pqnvzx** folder into your tosu `static/` directory. `index.html` and `metadata.txt` should be directly inside that folder.
-3. Refresh the tosu dashboard and open **Osekai Hunt v2.0.4 → Settings**.
-4. Set **osu! user ID** to the number in your profile URL. For `osu.ppy.sh/users/12345`, enter `12345`.
+3. Refresh the tosu dashboard and open **Osekai Hunt v2.0.5 → Settings**.
+4. Leave **osu! user ID** at `0` to detect the logged-in account through tosu. To track a specific profile, enter its numeric ID: for `osu.ppy.sh/users/12345`, enter `12345`.
 5. Choose **Medal category**, **Subcategory / game mode**, **Layout**, and **Solution text**, then save.
 6. Add the following OBS Browser Source:
 
@@ -34,11 +34,11 @@ http://127.0.0.1:24050/Osekai%20Hunt%20by%20pqnvzx/
 
 | Layout | OBS width | OBS height | Card width |
 | --- | ---: | ---: | ---: |
-| Classic | 364 | 500 | 340 |
-| Compact | 324 | 500 | 300 |
-| Horizontal | 444 | 360 | 420 |
+| Classic | 444 | 500 | 340 |
+| Compact | 444 | 500 | 300 |
+| Horizontal | 444 | 500 | 420 |
 
-Canvas includes 12 px safe margins. Unused height stays transparent. Full solutions can make the card taller; increase source height for readability rather than cropping it. Cards automatically scale down if the source is too small.
+All layouts use the same **444 × 500** canvas, matching metadata.txt, with 12 px safe margins. The visible card stays compact; unused space is transparent. Long solutions scroll inside the card in OBS Interact, keeping the footer visible. Cards scale down if the source is smaller.
 
 ### Horizontal
 ![Horizontal](docs/horizontal-preview.png)
@@ -49,7 +49,7 @@ Canvas includes 12 px safe margins. Unused height stays transparent. Full soluti
 ### Classic
 ![Classic](docs/classic-preview.png)
 
-Screenshots were captured from the running tosu integration using my public profile. Counts may change as the profile updates.
+Screenshots were captured from the running overlay using my public Osekai profile. Counts may change as the profile updates.
 
 ## Previous / next medals
 
@@ -73,21 +73,24 @@ Both directions wrap through unearned medals only. Skipping never marks a medal 
 
 ## Solution text
 
-**Short** shows the entire solution in a compact continuous paragraph. **Full** preserves paragraph breaks. Restrictions such as `NF is not allowed`, requirements and solution notes are kept in both modes. **Hidden** removes the solution text. Stable/Lazer support and mod tags come from Osekai. Long requirements can increase card height; increase the OBS source height to keep the text readable.
+**Short** shows the entire solution in a compact continuous paragraph. **Full** preserves paragraph breaks. Restrictions such as `NF is not allowed`, requirements and solution notes are kept in both modes. **Hidden** removes the solution text. Stable/Lazer support and mod tags come from Osekai. Long requirements scroll inside the card in OBS Interact without changing the source size.
 
 ## Data, refresh and privacy
 
-One request per minute goes to `https://inex.osekai.net/api/profiles/{userId}/osu`. The response contains `User.user_achievements`. `Medals` are stored locally in `Assets` folder. This uses the public profile API, not the old signed-in-page cache.
+The catalogue comes from `https://inex.osekai.net/api/medals/get_all` and is cached for **24 hours**. Public profiles come from `https://inex.osekai.net/api/profiles/{userId}/osu` and are cached separately for **15 minutes per account**. `User.user_achievements[].achievement_id` matches the catalogue's `Medal_ID`. The profile endpoint also embeds a medal list. The overlay ignores that duplicate and uses the daily catalogue cache.
 
-Osekai and osu! updates can be delayed. No instant unlock detection is promised. Network failures are shown explicitly. The last successful state is retained for up to 15 minutes, afterward the counts are hidden until a successful refresh. Invalid responses and wrong-account responses are rejected.
+Caches persist in browser localStorage. Web Locks share requests between instances on the same origin and browser storage partition. OBS and a regular browser have separate caches; clearing browser storage resets them. If persistent storage is blocked, caching lasts only for the open page. Failed API responses are retried after 15 minutes; timeouts also wait until the next refresh.
 
-Only the current medal image is requested. No medal image collection is bundled. If an image cannot load, a placeholder stays visible. Fonts are system fonts. The overlay never opens a server port or reads browser cookies.
+Osekai and osu! updates can be delayed. No instant unlock detection is promised. Network failures are shown explicitly. The last successful state is retained for up to 60 minutes; afterward the counts are hidden until a successful refresh. Invalid responses and wrong-account responses are rejected.
+
+Medal images load directly from `https://inex.osekai.net/assets/medals/web/`, using the API's image filename. Only the current medal image is requested. No medal image collection is bundled. If an image cannot load, a placeholder stays visible. Fonts are system fonts. The overlay never opens a server port or reads browser cookies.
+
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| Waiting for profile | Set the numeric user ID in tosu Settings and save. |
+| Waiting for profile | With ID 0, open osu! and sign in while tosu is running. Alternatively, set a numeric user ID in tosu Settings and save. |
 | A newly earned medal appears | Allow time for Osekai/ osu! to refresh. Check the displayed account and API error message. |
 | CORS or network error | The overlay requires public Osekai API CORS support and an internet connection. No public proxy is used. |
 | No keyboard response | Focus the browser page or OBS Interact window. Global shortcuts are not supported. |
@@ -100,15 +103,16 @@ Only the current medal image is requested. No medal image collection is bundled.
 
 Run `npm test` from this repository root with Node.js 22+ for development tests only. End users do not need Node.js. The folder submitted to tosu is only `counters/Osekai Hunt by pqnvzx/`; tests and repository screenshots stay outside it.
 
-The overlay opens a single **commands-only** WebSocket for settings. It never subscribes to `/websocket/v2`, `/ws` or any high-frequency game state stream. There is therefore no game payload to filter. Target changes use tosu's existing settings HTTP endpoint and are broadcast to other open instances.
+The overlay opens a single **commands-only** WebSocket for settings. It never subscribes to `/websocket/v2`, `/ws` or any high-frequency game state stream. The commands socket receives no game payload and sends no `applyFilters` command. With user ID `0`, a local HTTP snapshot from `/json/v2` is checked every 10 seconds for `profile.id`; a manual ID disables this polling. Target changes use tosu's existing settings HTTP endpoint and are broadcast to other open instances.
 
 ## AI usage
 
-AI tools were used for programming explanations due to unexperience, debugging, test creation and documentation. I have directed the product requirements and visual design, supplied feedback and tested the overlay in use. Parts of the code structure were generated with AI assistance; I have written most of the code myself solely based on my knowledge and efforts, with little of AI usage. It's my first complicated project with js, so it must not be perfect, but i try my best. Thanks to osekai lead [Tanza](https://github.com/tanza3d) for assistance. 
+AI tools were used for programming explanations due to unexperience, debugging, test creation and documentation. I have directed the product requirements and visual design, supplied feedback and tested the overlay in use. AI also assisted code structure, implementation and refactoring, including the changes made for PR review. It's my first complicated project with js, so it must not be perfect, but i try my best. Thanks to osekai lead [Tanza](https://github.com/tanza3d) and tosu's core developer [Gabuthedev](https://github.com/GabuTheDev/)for assistance. 
 
 ## Credits and license
 
 Created by **pqnvzx** ([osu!](https://osu.ppy.sh/users/11388425) · [Telegram](https://t.me/pqnvzxosu) · Discord: `k2xadderall`).
 
 Built for [tosu](https://github.com/tosuapp/tosu), using data and visual inspiration from [Osekai Inex](https://github.com/osekai/inex). Source code: [MIT](LICENSE). Medal artwork is loaded from Osekai's osu! medal asset collection and remains the property of its respective owners. This is an unofficial community project.
+
 
