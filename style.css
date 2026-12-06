@@ -327,6 +327,7 @@ body.still * {
   padding: 4px;
 }
 
+/* Keep progress and messages visible when a long solution scrolls. */
 header,
 footer,
 #error,
@@ -334,6 +335,7 @@ footer,
   flex-shrink: 0;
 }
 
+/* At 100 only text remains; controls still work in Interact. */
 body.text-only .art,
 body.text-only .track {
   display: none;

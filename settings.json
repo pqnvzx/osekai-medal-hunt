@@ -87,7 +87,7 @@
     "uniqueID": "backgroundTransparency",
     "type": "number",
     "title": "Background transparency (0–100)",
-    "description": "0 = opaque background; 100 = text only. Default: 4, (approximately 4% transparent). Values outside 0–100 may break visuals.",
+    "description": "0 = opaque background; 100 = text only. Default: 4, matching the original background (approximately 4% transparent). Values outside 0–100 are clamped.",
     "value": 4
   }
 ]
