@@ -39,6 +39,7 @@ let detectedUserId = 0;
 let accountTimer;
 let accountController;
 let watchingAccount = false;
+let accountGeneration = 0;
 let stopped = false;
 
 function currentUserId() {
@@ -204,15 +205,18 @@ const connection = connectSettings(
   (nextSettings) => {
     const previousUser = Number(settings.userId);
     settings = { ...settings, ...nextSettings };
-    if (!watchingAccount) {
+    const accountChanged = previousUser !== Number(settings.userId);
+    if (accountChanged || !watchingAccount) {
       watchingAccount = true;
-      watchAccount();
-    }
-    if (previousUser !== Number(settings.userId)) {
+      accountGeneration++;
+      clearTimeout(accountTimer);
+      accountController?.abort();
+      detectedUserId = 0;
       profile = null;
       lastSync = 0;
       profileError = '';
       loadProfile();
+      watchAccount(accountGeneration);
     } else if (!profile && !fetchController && !refreshTimer) {
       loadProfile();
     }
@@ -310,25 +314,28 @@ window.addEventListener('pagehide', () => {
 render();
 
 // Poll a local snapshot rather than opening a second state-stream socket.
-async function watchAccount() {
+async function watchAccount(requestGeneration) {
   if (Number(settings.userId) === 0) {
     accountController = new AbortController();
-    const timeout = setTimeout(() => accountController.abort(), 5000);
+    const controller = accountController;
+    const timeout = setTimeout(() => controller.abort(), 5000);
     let id = 0;
     try {
-      const response = await fetch('/json/v2', { signal: accountController.signal });
+      const response = await fetch('/json/v2', { signal: controller.signal });
       if (response.ok) id = Number((await response.json()).profile?.id) || 0;
     } catch {
       // tosu has no profile when osu! is closed or disconnected.
     } finally {
       clearTimeout(timeout);
     }
-    if (!stopped && Number(settings.userId) === 0 && id !== detectedUserId) {
+    if (!stopped && requestGeneration === accountGeneration && Number(settings.userId) === 0 && id !== detectedUserId) {
       detectedUserId = id;
       profile = null;
       lastSync = 0;
       loadProfile();
     }
   }
-  if (!stopped) accountTimer = setTimeout(watchAccount, 10000);
+  if (!stopped && requestGeneration === accountGeneration) {
+    accountTimer = setTimeout(() => watchAccount(requestGeneration), 10000);
+  }
 }

@@ -12,7 +12,10 @@ async function cachedRequest(key, ttl, url, select, signal) {
     let entry = memory.get(storageKey);
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved && (!entry || saved.savedAt > entry.savedAt)) entry = saved;
+      // Failed requests change the cooldown without changing savedAt.
+      if (saved && (!entry || (saved.updatedAt ?? saved.savedAt ?? 0) >= (entry.updatedAt ?? entry.savedAt ?? 0))) {
+        entry = saved;
+      }
     } catch {
       // Private browsing may disable persistent storage.
     }
@@ -41,6 +44,7 @@ async function cachedRequest(key, ttl, url, select, signal) {
 }
 
 function save(key, value) {
+  value.updatedAt = Date.now();
   memory.set(key, value);
   try {
     localStorage.setItem(key, JSON.stringify(value));
